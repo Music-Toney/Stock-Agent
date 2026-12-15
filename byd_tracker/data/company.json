@@ -1,0 +1,26 @@
+{
+  "share_date": "2026-11-30",
+  "share_published": "2026-12-02",
+  "shares_a": 5433797565,
+  "shares_h": 3683400000,
+  "share_url": "https://static.cninfo.com.cn/finalpage/2026-12-02/1225701660.PDF",
+  "h_lot": 100,
+  "h_lot_url": "https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/HKSCC/2025/ce_HKSCC_NOM_277_2025.pdf",
+  "price_basis_adjustments": [
+    {
+      "start": "2025-06-10",
+      "end": "2025-07-28",
+      "a_factor": 0.3333333333333333,
+      "h_factor": 1,
+      "note": "两地送转相差七周，错位期间 A 股价格除以 3。现金除息差暂不调整。",
+      "a_url": "https://static.cninfo.com.cn/finalpage/2025-07-22/1224237000.PDF",
+      "h_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0507/2025050701504.pdf"
+    }
+  ],
+  "financial": {
+    "period": "2026 年三季报",
+    "published": "2026-10-30",
+    "note": "三季度归母净利润 100.20 亿元，同比增加 28.08%。前三季度归母净利润 223.45 亿元，同比下降 4.24%。单季修复与累计承压同时存在。",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225641442.PDF#page=2"
+  }
+}
