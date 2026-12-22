@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>支付宝收支账本</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="支付宝收支账本首页">
+      <span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span><strong>收支账本</strong><small>支付宝交易明细</small></span>
+    </a>
+    <nav class="navigation" aria-label="账本导航">
+      <a href="#overview" aria-current="location"><span class="nav-icon nav-grid" aria-hidden="true"></span>收支概览</a>
+      <a href="#transactions"><span class="nav-icon nav-list" aria-hidden="true"></span>交易明细</a>
+    </nav>
+    <div class="sidebar-source">
+      <span class="source-label"><span class="file-icon" aria-hidden="true">▤</span>数据来源</span>
+      <strong id="source-name" title="账单文件名">正在读取账单</strong>
+      <span id="source-updated">expenditure / CSV</span>
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <header class="topbar">
+      <span class="workspace-label">个人账本</span>
+      <div class="topbar-actions">
+        <span id="source-status" class="source-status" role="status"><i></i><span>正在连接</span></span>
+        <button id="refresh" class="refresh button" type="button"><span aria-hidden="true">↻</span>刷新账单</button>
+      </div>
+    </header>
+
+    <div class="page" id="overview">
+      <div class="page-heading">
+        <div>
+          <h1>收支概览</h1>
+          <p id="period-label">正在读取账单周期</p>
+        </div>
+        <details class="date-filter" hidden>
+          <summary class="button date-button"><span class="calendar-icon" aria-hidden="true"></span><span id="date-label">全部日期</span><span class="chevron" aria-hidden="true"></span></summary>
+          <div class="date-panel">
+            <div class="date-presets" aria-label="快捷日期">
+              <button class="button" type="button" data-preset="all" aria-pressed="true">全部</button>
+              <button class="button" type="button" data-preset="month" aria-pressed="false">最新月份</button>
+              <button class="button" type="button" data-preset="days" aria-pressed="false">近 30 天</button>
+            </div>
+            <form id="date-form">
+              <label>开始日期<input type="date" id="start-date" required></label>
+              <label>结束日期<input type="date" id="end-date" required></label>
+              <button type="submit" class="button primary">应用日期</button>
+            </form>
+          </div>
+        </details>
+      </div>
+
+      <p id="notice" class="notice" role="status">正在读取 expenditure 中的账单 CSV…</p>
+      <div id="dashboard" hidden>
+        <section class="metrics" aria-label="收支汇总">
+          <article class="metric metric-featured">
+            <div class="metric-title"><h2>总支出</h2><span class="metric-icon" aria-hidden="true">↗</span></div>
+            <p id="total-out" class="metric-value">¥0.00</p>
+            <p id="out-note" class="metric-note"></p>
+          </article>
+          <article class="metric">
+            <div class="metric-title"><h2>总收入</h2><span class="metric-icon income-icon" aria-hidden="true">↙</span></div>
+            <p id="total-in" class="metric-value">¥0.00</p>
+            <p id="in-note" class="metric-note"></p>
+          </article>
+          <article class="metric">
+            <div class="metric-title"><h2>净收支</h2><span class="metric-icon net-icon" aria-hidden="true">±</span></div>
+            <p id="balance" class="metric-value">¥0.00</p>
+            <p class="metric-note">总收入减去总支出</p>
+          </article>
+          <article class="metric">
+            <div class="metric-title"><h2>交易笔数</h2><span class="metric-icon count-icon" aria-hidden="true">≡</span></div>
+            <p id="total-count" class="metric-value">0</p>
+            <p id="count-note" class="metric-note"></p>
+          </article>
+        </section>
+
+        <div class="analytics">
+          <section class="card trend-card" aria-labelledby="trend-heading">
+            <div class="card-heading">
+              <div>
+                <h2 id="trend-heading">收支趋势</h2>
+                <div class="trend-legend"><span><i class="legend-spend"></i>支出</span><span><i class="legend-income"></i>收入</span></div>
+              </div>
+              <div class="segmented" aria-label="趋势时间粒度">
+                <button type="button" data-group="day" aria-pressed="false">日</button>
+                <button type="button" data-group="week" aria-pressed="true">周</button>
+                <button type="button" data-group="month" aria-pressed="false">月</button>
+              </div>
+            </div>
+            <div class="chart-area">
+              <canvas id="trend" role="img" tabindex="0" aria-label="收支趋势图" aria-describedby="trend-instructions"></canvas>
+              <span id="trend-instructions" class="visually-hidden">使用左右方向键逐段查看收支金额。</span>
+              <div id="trend-tooltip" class="trend-tooltip" role="status" hidden></div>
+            </div>
+          </section>
+          <section class="card categories-card" aria-labelledby="category-heading">
+            <div class="card-heading">
+              <div>
+                <h2 id="category-heading">消费分类</h2>
+                <p id="category-note" class="card-note"></p>
+              </div>
+            </div>
+            <div class="category-chart">
+              <div class="donut" id="donut" aria-hidden="true">
+                <div class="donut-center"><span>总支出</span><strong id="donut-total">¥0.00</strong></div>
+              </div>
+              <ul id="category-legend" class="category-legend" aria-label="支出分类与占比"></ul>
+            </div>
+          </section>
+        </div>
+
+        <section class="card transactions" id="transactions" aria-labelledby="transactions-heading">
+          <div class="card-heading table-heading">
+            <div>
+              <h2 id="transactions-heading">交易明细</h2>
+              <p id="results-count" class="card-note" aria-live="polite"></p>
+            </div>
+            <div class="table-controls">
+              <label class="search"><span class="search-icon" aria-hidden="true"></span><input type="search" id="search" placeholder="搜索交易对方、商品" aria-label="搜索交易对方、商品"></label>
+              <select id="direction-filter" aria-label="按收支筛选">
+                <option value="">全部收支</option>
+                <option value="支出">支出</option>
+                <option value="收入">收入</option>
+                <option value="不计收支">不计收支</option>
+              </select>
+              <select id="category-filter" aria-label="按分类筛选"><option value="">全部分类</option></select>
+            </div>
+          </div>
+          <div class="table-window" tabindex="0" role="region" aria-label="支付宝交易明细表">
+            <table>
+              <thead><tr><th scope="col">交易时间</th><th scope="col">交易对方 / 商品</th><th scope="col">分类</th><th scope="col">收支</th><th scope="col">交易状态</th><th scope="col">金额</th></tr></thead>
+              <tbody id="transaction-rows"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span id="page-range"></span>
+            <div class="pagination" aria-label="明细分页">
+              <button id="previous-page" class="button" type="button" aria-label="上一页">‹</button>
+              <span id="page-number"></span>
+              <button id="next-page" class="button" type="button" aria-label="下一页">›</button>
+            </div>
+          </div>
+        </section>
+        <p class="scope-note">收支统计仅计入已完成、且支付宝标为「收入」或「支出」的交易。全部记录均可在明细中查看。</p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
