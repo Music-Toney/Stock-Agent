@@ -7,7 +7,7 @@
 在 `Stock-Agent` 仓库内的任意目录运行以下命令。它会先切换到仓库根目录。需要 Node.js 22 或更高版本，无需安装项目依赖。
 
 ```bash
-cd "$(git rev-parse --show-toplevel)" && node expenditure/dashboard/server.mjs
+cd "$(git rev-parse --show-toplevel)" && node legacy/expenditure/dashboard/server.mjs
 ```
 
 启动后打开上方的网页地址。默认端口已占用时，在启动命令中的 `node` 前加上 `PORT=8766`，然后打开 [http://127.0.0.1:8766/](http://127.0.0.1:8766/)。
@@ -19,13 +19,13 @@ cd "$(git rev-parse --show-toplevel)" && node expenditure/dashboard/server.mjs
 也可以在另一个终端先查找服务的进程号，再用 `kill` 停止进程。在下面的命令中，将 `PID` 替换为第一条命令输出的对应进程号。
 
 ```bash
-pgrep -fl '^([^ ]*/)?node expenditure/dashboard/server[.]mjs$'
+pgrep -fl '^([^ ]*/)?node legacy/expenditure/dashboard/server[.]mjs$'
 kill -TERM PID
 ```
 
 ## 更新账单
 
-将支付宝导出的交易明细 CSV 放到 `expenditure/`，与 `dashboard/` 同级。文件名可以变化，支持 UTF-8 和 GB18030（含常见的 GBK 编码）。如果同时有多份 CSV，网站读取文件修改时间最新的一份。需要指定某份账单时，可以只在目录里保留该文件。关闭或重新打开网页均无需重新导入。
+将支付宝导出的交易明细 CSV 放到 `legacy/expenditure/`，与 `dashboard/` 同级。文件名可以变化，支持 UTF-8 和 GB18030（含常见的 GBK 编码）。如果同时有多份 CSV，网站读取文件修改时间最新的一份。需要指定某份账单时，可以只在目录里保留该文件。关闭或重新打开网页均无需重新导入。
 
 服务运行时，页面每 5 秒检查一次账单，也可以点击「刷新账单」立即检查。
 

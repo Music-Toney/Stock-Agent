@@ -589,7 +589,7 @@ def main():
     parser.add_argument("--as-of", type=parse_asof,
                         help="北京时间 ISO 格式。只填日期时采用当天 23:59")
     parser.add_argument("--offline", action="store_true", help="仅使用缓存的行情、汇率和销量")
-    parser.add_argument("--data", type=Path, default=ROOT / "data")
+    parser.add_argument("--data", type=Path, default=ROOT.parents[1] / "market_data" / "snapshots" / "byd")
     parser.add_argument("--output", type=Path, help="默认输出到 reports/共同收盘日")
     parser.add_argument("--shares", type=int, default=400)
     parser.add_argument("--cost", type=float, default=83.75, help="人民币成本价，供账面盈亏使用")

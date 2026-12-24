@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=72"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cn-stock-agent"
+version = "0.1.0"
+description = "Evidence-backed research workbench for mainland Chinese equities"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "httpx[socks]>=0.27,<0.29",
+  "pydantic>=2.9,<3",
+  "python-dotenv>=1,<2",
+  "uvicorn>=0.32,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10","ruff>=0.12,<1"]
+
+[project.scripts]
+stock-agent = "main:main"
+
+[tool.setuptools]
+py-modules = ["main"]
+packages = ["agent", "market_data", "infrastructure", "web"]
+
+[tool.setuptools.package-data]
+web = ["static/*"]
+market_data = ["snapshots/byd/*.csv", "snapshots/byd/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100

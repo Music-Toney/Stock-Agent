@@ -1,3 +1,17 @@
 .venv/
 __pycache__/
 /expenditure/**/*.[cC][sS][vV]
+/legacy/expenditure/**/*.[cC][sS][vV]
+
+# Local model configuration, reports, caches and Python packaging
+.env
+.env.*
+!.env.example
+/var/
+.DS_Store
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+build/
+dist/

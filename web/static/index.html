@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'"
+    />
+    <title>Stock Agent · A 股研究台</title>
+    <link rel="icon" href="/static/mark.svg" />
+    <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/chart.js"></script>
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a id="brand" href="/"
+          ><img src="/static/mark.svg" width="34" height="34" alt="" />Stock Agent</a
+        >
+        <span class="subtitle">A 股研究台</span>
+        <div class="end">
+          <span id="connection">本机服务</span
+          ><a href="/docs" target="_blank" rel="noopener">API ↗</a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <aside>
+        <form id="form" class="panel">
+          <div class="row">
+            <h2>新建研究</h2>
+            <button class="text" id="sample" type="button">比亚迪示例</button>
+          </div>
+          <label for="ticker">股票代码或简称</label>
+          <div id="selector">
+            <input
+              id="ticker"
+              value="002594"
+              maxlength="30"
+              autocomplete="off"
+              required
+              placeholder="例如 600519 或 贵州茅台"
+            />
+            <div id="matches" hidden></div>
+          </div>
+          <label for="question">研究问题</label>
+          <textarea id="question" rows="3" maxlength="600" required>综合研究</textarea>
+          <div id="ideas" class="flex" aria-label="常用问题"></div>
+          <label for="date">截止日期 <span>留空取最新可用数据</span></label>
+          <input id="date" type="date" />
+          <label for="mode">研究方式</label>
+          <select id="mode">
+            <option value="local">规则分析 · 公开数据</option>
+            <option value="offline">完全离线 · 本地存档</option>
+            <option value="model" disabled>智能体 · 模型未配置</option>
+          </select>
+          <p id="hint"></p>
+          <button type="submit" class="primary" id="submit">开始研究 <span>↗</span></button>
+          <p role="alert" id="error" hidden></p>
+        </form>
+        <section id="history">
+          <h2>最近研究</h2>
+          <div id="rows"></div>
+        </section>
+      </aside>
+      <section id="content" aria-live="polite">
+        <div id="status">正在打开本地存档…</div>
+        <article id="report" hidden>
+          <div class="heading">
+            <div>
+              <div class="flex">
+                <h1 id="stock"></h1>
+                <span id="code"></span>
+              </div>
+              <p id="caption"></p>
+            </div>
+            <a id="download" class="download">导出 Markdown ↓</a>
+          </div>
+          <div id="warnings"></div>
+          <div id="analysis"></div>
+          <section class="panel" id="facts">
+            <div id="tabs" class="flex"></div>
+            <div id="evidence"></div>
+          </section>
+          <section class="panel section">
+            <h2>研究摘要</h2>
+            <div id="summaries"></div>
+          </section>
+          <details class="panel section" id="trace">
+            <summary>工具调用记录</summary>
+            <ol></ol>
+          </details>
+          <p id="disclaimer">数据可能存在延迟或修订，请核对公告原文。仅供研究，不构成投资建议。</p>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
