@@ -215,7 +215,14 @@ def chart_setup(font_path):
                      if candidate in known), None)
     if not font:
         raise ValueError("找不到简体中文字体。可安装 Noto Sans CJK SC，或传 --font 字体文件路径")
-    plt.rcParams.update({"font.family": font, "font.size": 11, "axes.unicode_minus": False,
+    # Some Chinese font families only provide light and semibold faces.
+    weights = [item.weight for item in font_manager.fontManager.ttflist if item.name == font]
+    score_weight = font_manager.fontManager.score_weight
+    body_weight = min(weights, key=lambda weight: score_weight("normal", weight))
+    title_weight = min(weights, key=lambda weight: score_weight("bold", weight))
+    plt.rcParams.update({"font.family": font, "font.size": 11, "font.weight": body_weight,
+                         "axes.labelweight": body_weight, "figure.titleweight": title_weight,
+                         "axes.unicode_minus": False,
                          "text.color": "#24352f", "axes.labelcolor": "#465751",
                          "xtick.color": "#465751", "ytick.color": "#465751",
                          "axes.edgecolor": "#c9d3cf", "axes.spines.top": False,
@@ -230,7 +237,7 @@ def charts(out, market, p, stats, sales):
     def create(i, unit, subtitle):
         fig, ax = plt.subplots(figsize=(10.3, 4.2))
         fig.subplots_adjust(left=.103, right=.925, bottom=.16, top=.74)
-        fig.text(.103, .91, CHART_NAMES[i], size=19, weight="bold")
+        fig.text(.103, .91, CHART_NAMES[i], size=19, weight=plt.rcParams["figure.titleweight"])
         fig.text(.103, .825, subtitle, size=10, color="#60736b")
         ax.set_ylabel(unit)
         ax.set_axisbelow(True)
